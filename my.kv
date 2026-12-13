@@ -1,0 +1,40 @@
+<RootLayout>:
+    orientation: 'vertical'
+    BoxLayout:
+        size_hint_y: None
+        height: 100
+        padding: 5
+        spacing: 5
+        Button:
+            text: 'Линия'
+            on_press: risovalka.mode = 'line'
+        Button:
+            text: 'Прямоугольник'
+            on_press: risovalka.mode = 'rect'
+        Button:
+            text: 'Звезда'
+            on_press: risovalka.mode = 'star'
+        Button:
+            text: 'Синий'
+            on_press: risovalka.color = (0, 0, 1, 1)
+        Button:
+            text: 'Красный'
+            on_press: risovalka.color = (1, 0, 0, 1)
+        Button:
+            text: 'Желтый'
+            on_press: risovalka.color = (1, 1, 0, 1)
+        Button:
+            text: 'Оранжевый'
+            on_press: risovalka.color = (1, 0.5, 0, 1)
+        Label:
+            text: 'Толщина'
+        Slider:
+            min: 1
+            max: 20
+            value: 5
+            on_value: risovalka.tolshina = self.value
+        Button:
+            text: 'Очистить'
+            on_press: risovalka.canvas.clear()
+    Risovalka:
+        id: risovalka
